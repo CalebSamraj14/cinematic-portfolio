@@ -90,19 +90,19 @@ export const HeroSection: React.FC = () => {
             getFramePath={getHeroFramePath}
             progressRef={progressRef}
             keyframeNumbers={HERO_WALK_FRAMES}
-            scaleRange={[1.0, 1.035]}
-            focalY={0.12}
+            scaleRange={[1.0, 1.0]}
+            focalY={0.5}
             lerpFactor={0.42}
           />
         </div>
 
-        {/* Edge-only Hollywood Vignette & Rim Light — keeps center subject razor sharp */}
+        {/* Edge-only Hollywood Vignette & Rim Light — leaves center walking legs & shoes unobstructed */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="light-streak-sweep absolute top-[32%] left-0 h-[1px] w-[50%] bg-gradient-to-r from-transparent via-[#D6B15E]/30 to-transparent" />
-          {/* Bottom & Left Scrims ONLY where typography sits */}
-          <div className="absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent" />
-          <div className="absolute inset-y-0 left-0 w-[62%] bg-gradient-to-r from-[#050505]/85 via-[#050505]/30 to-transparent" />
-          <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#050505]/80 to-transparent" />
+          {/* Subtle bottom edge fade (14%) & left-side text scrim ONLY — never hides legs/feet */}
+          <div className="absolute inset-x-0 bottom-0 h-[14%] bg-gradient-to-t from-[#050505]/90 to-transparent" />
+          <div className="absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-[#050505]/85 via-[#050505]/35 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#050505]/70 to-transparent" />
         </div>
 
         {/* Golden & Blue Atmospheric Dust Particles */}
