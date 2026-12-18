@@ -1,0 +1,21 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Logs & OS
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Raw duplicate source media (served assets live in public/assets/)
+images 1/
+images 2/
+music/

@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #050505;
+    --bg-secondary: #0b0b0d;
+    --gold: #d6b15e;
+    --gold-bright: #f2d58b;
+    --blue-electric: #4c8dff;
+    --text-primary: #f5f2eb;
+    --text-muted: #9a958b;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: #050505;
+    color: #f5f2eb;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(214, 177, 94, 0.35) #050505;
+  }
+
+  body {
+    margin: 0;
+    background-color: #050505;
+    color: #f5f2eb;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(214, 177, 94, 0.32);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(214, 177, 94, 0.6);
+  }
+}
+
+.font-cinematic {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-display-sans {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Luxury architectural hairline & light streaks */
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214, 177, 94, 0.5) 50%,
+    transparent 100%
+  );
+  height: 1px;
+}
+
+.blue-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(76, 141, 255, 0.45) 50%,
+    transparent 100%
+  );
+  height: 1px;
+}
+
+.gold-text-shimmer {
+  background: linear-gradient(
+    110deg,
+    #b89140 0%,
+    #f5deb3 32%,
+    #d6b15e 52%,
+    #ffffff 65%,
+    #d6b15e 82%,
+    #a88232 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGold 9s linear infinite;
+}
+
+@keyframes shimmerGold {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -20% center;
+  }
+}
+
+@keyframes slowDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+.smoke-layer {
+  animation: slowDrift 16s ease-in-out infinite;
+}
+
+@keyframes anamorphicSweep {
+  0% {
+    transform: translateX(-60%) scaleX(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(120%) scaleX(1.2);
+    opacity: 0;
+  }
+}
+
+.light-streak-sweep {
+  animation: anamorphicSweep 11s ease-in-out infinite;
+}
+
+/* Film grain overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .gold-text-shimmer,
+  .smoke-layer,
+  .light-streak-sweep {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
